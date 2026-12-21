@@ -18,8 +18,8 @@ window.PORTAL_CURSOS = [
     segmento: "Tecnologia da Informação",
     curso: "Técnico em Desenvolvimento de Sistemas",
     colecao: "Cadernos de Estudos",
-    descricao: "Espaço preparado para receber cadernos de estudos, atividades de lógica de programação e outros recursos do curso.",
-    status: "preparacao",
+    descricao: "Cadernos de estudos da UC3 — Desenvolver algoritmos, com fundamentos, prática guiada e revisão autônoma em Portugol e Python.",
+    status: "disponivel",
     icone: "DS",
     cor: "laranja"
   }
@@ -61,5 +61,35 @@ window.PORTAL_MATERIAIS = [
     titulo: "Atalhos do Windows", descricao: "Tutorial em vídeo desenvolvido pela turma para agilizar o uso do sistema operacional.",
     palavras: "atalhos teclado curso informática sistema operacional SO produtividade",
     autor: "Turma de Operador de Computador", arquivo: "videos/atalhos-windows.mp4", pagina: "videos/", ordem: 6, simbolo: "▶", cor: "azul"
+  },
+  {
+    "id": "tds-uc3-portugol-v1",
+    "cursoId": "tds",
+    "assunto": "UC3 · Portugol / VisuAlg",
+    "formato": "PDF",
+    "titulo": "UC3 — Volume 1: Lógica e Portugol",
+    "descricao": "41 páginas. Pensamento algorítmico, VisuAlg 3.0, decisões, repetições, vetores, matrizes, funções e procedimentos, com projeto prático e exercícios.",
+    "palavras": "desenvolver algoritmos lógica programação Portugol Visualg pseudocódigo condicionais laços vetores matrizes funções procedimentos projeto distribuidora caderno estudos volume 1",
+    "autor": "Professor Wilton Ramos",
+    "arquivo": "materiais/tds/uc3/uc3-caderno-estudos-vol-1-portugol-visualg.pdf",
+    "ordem": 7,
+    "data": "2026-12-21",
+    "simbolo": "AL",
+    "cor": "azul"
+  },
+  {
+    "id": "tds-uc3-python-v2",
+    "cursoId": "tds",
+    "assunto": "UC3 · Python / VS Code",
+    "formato": "PDF",
+    "titulo": "UC3 — Volume 2: Python e VS Code",
+    "descricao": "42 páginas. Ambiente de desenvolvimento, entrada de dados, condicionais, repetições, listas, matrizes, funções, escopo e projeto prático, com exercícios e revisão.",
+    "palavras": "desenvolver algoritmos lógica programação Python VS Code Visual Studio Code input isdecimal condicionais loops listas matrizes funções escopo protótipo clientes projeto distribuidora caderno estudos volume 2",
+    "autor": "Professor Wilton Ramos",
+    "arquivo": "materiais/tds/uc3/uc3-caderno-estudos-vol-2-python-vs-code.pdf",
+    "ordem": 8,
+    "data": "2026-12-21",
+    "simbolo": "PY",
+    "cor": "laranja"
   }
 ];
