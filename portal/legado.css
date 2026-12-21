@@ -1,0 +1,19 @@
+/* Identidade visual das páginas da Coleção Guia Rápido preservadas do MkDocs. */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color:#073b68;
+  --md-primary-fg-color--light:#18669b;
+  --md-primary-fg-color--dark:#062b4f;
+  --md-accent-fg-color:#a6530b;
+  --md-typeset-a-color:#00599b;
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color:#073b68;
+  --md-accent-fg-color:#ffab57;
+  --md-typeset-a-color:#86c6ff;
+}
+.md-header { border-top:3px solid #f18b21; }
+.md-typeset h1 { font-weight:700; letter-spacing:-.025em; }
+.md-typeset h2 { font-weight:650; }
+.md-typeset .md-button { border-radius:6px; }
+.md-typeset video { border-radius:10px; display:block; max-width:100%; }
+.portal-return { display:inline-block; font-size:.8em; font-weight:700; margin-bottom:1rem; }
