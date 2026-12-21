@@ -20,7 +20,7 @@ Não execute `mkdocs gh-deploy` sobre essa branch: o MkDocs pode substituir os a
 2. Defina segmento, curso, assunto, título, formato, descrição e autoria. Prefira nomes de arquivo minúsculos, sem acentos ou espaços.
 3. Na branch **gh-pages**, envie o arquivo para uma pasta adequada. Por exemplo: `materiais/tds/uc3/caderno-python.pdf`. Não altere os endereços existentes.
 4. Edite `portal/catalogo.js`. Se o curso não existir, acrescente um objeto a `PORTAL_CURSOS`; ao publicar o primeiro material de um curso, mude seu status para `disponivel`.
-5. Acrescente um objeto a `PORTAL_MATERIAIS`, com ID único, cursoId correspondente, formato e endereço exato. Exemplo ilustrativo (não cadastrar enquanto o arquivo não existir):
+5. Atualize a versão do parâmetro `?v=` de `portal/catalogo.js` no `index.html` (por exemplo, `?v=20261221-uc3`) para evitar que navegadores usem um catálogo antigo em cache. Acrescente um objeto a `PORTAL_MATERIAIS`, com ID único, cursoId correspondente, formato e endereço exato. Exemplo ilustrativo (não cadastrar enquanto o arquivo não existir):
 
 ```js
 {
