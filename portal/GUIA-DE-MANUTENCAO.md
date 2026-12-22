@@ -7,7 +7,8 @@ O portal é um site estático hospedado no GitHub Pages. Esta versão usa HTML, 
 - **index.html:** página inicial, navegação, acervo e informações sobre o projeto.
 - **portal/catalogo.js:** cadastro central de cursos, coleções e materiais. É o arquivo que normalmente precisa ser atualizado.
 - **portal/estilo.css:** identidade visual, layout e responsividade.
-- **portal/site.js:** pesquisa, filtros, cartões e reprodução de vídeo.
+- **portal/site.js:** pesquisa, filtros, cartões, reprodução de vídeo e links para simuladores.
+- **materiais/supermercados/**: simuladores HTML compartilhados pelos cursos de supermercados.
 - **pdf/** e **videos/**: arquivos da coleção original (mantidos nos mesmos endereços).
 - **operador-de-computador/** e **projeto/**: páginas de referência do projeto original, preservadas.
 - **backup-portal-mkdocs-2026-12-21:** branch de segurança com o portal original completo.
@@ -20,7 +21,7 @@ Não execute `mkdocs gh-deploy` sobre essa branch: o MkDocs pode substituir os a
 2. Defina segmento, curso, assunto, título, formato, descrição e autoria. Prefira nomes de arquivo minúsculos, sem acentos ou espaços.
 3. Na branch **gh-pages**, envie o arquivo para uma pasta adequada. Por exemplo: `materiais/tds/uc3/caderno-python.pdf`. Não altere os endereços existentes.
 4. Edite `portal/catalogo.js`. Se o curso não existir, acrescente um objeto a `PORTAL_CURSOS`; ao publicar o primeiro material de um curso, mude seu status para `disponivel`.
-5. Atualize a versão do parâmetro `?v=` de `portal/catalogo.js` no `index.html` (por exemplo, `?v=20261221-uc3`) para evitar que navegadores usem um catálogo antigo em cache. Acrescente um objeto a `PORTAL_MATERIAIS`, com ID único, cursoId correspondente, formato e endereço exato. Exemplo ilustrativo (não cadastrar enquanto o arquivo não existir):
+5. Atualize a versão do parâmetro `?v=` de `portal/catalogo.js` no `index.html` (por exemplo, `?v=20261221-uc3`) para evitar que navegadores usem um catálogo antigo em cache. Acrescente um objeto a `PORTAL_MATERIAIS`, com ID único, cursoId correspondente (ou `cursoIds`, para múltiplos cursos), formato e endereço exato. Exemplo ilustrativo (não cadastrar enquanto o arquivo não existir):
 
 ```js
 {
@@ -42,6 +43,10 @@ Não execute `mkdocs gh-deploy` sobre essa branch: o MkDocs pode substituir os a
 
 6. Salve por commit. Aguarde a publicação do GitHub Pages, abra o portal, pesquise pelo título, leia/baixe o PDF ou reproduza o vídeo e teste também em celular.
 7. Se precisar corrigir um cadastro, altere o mesmo objeto sem trocar seu ID.
+
+## Simuladores e materiais compartilhados
+
+Use `formato: "Simulador"` para uma atividade HTML autocontida. O portal oferece abertura em nova aba e, para arquivos internos, download do HTML. Para que o mesmo recurso apareça em dois cursos sem duplicar o arquivo nem a contagem do acervo, use `cursoIds: ["aprendizagem-supermercados", "tecnicas-supermercados"]` no lugar de `cursoId`. A pesquisa, os filtros e os totais são calculados sobre esse cadastro único. Caso o simulador use dados fictícios ou tenha limitações importantes, descreva-as no campo opcional `aviso`. Examine o HTML e JavaScript antes de publicar conteúdo interativo; não solicite dados reais de alunos nem senhas institucionais. Atualize também `?v=` do `site.js` e `estilo.css` no `index.html` quando alterar esses arquivos.
 
 ## Vídeos e limites
 

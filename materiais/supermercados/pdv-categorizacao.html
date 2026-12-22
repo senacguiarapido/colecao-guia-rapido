@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>PDV e Categorização de Produtos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f3; --surface:#ffffff; --surface-2:#eef2ec; --ink:#16211a; --muted:#5b6b60;
+    --line:#d9e2d9; --green:#14663c; --green-dark:#0d4d2c; --green-soft:#e2f0e6;
+    --amber:#e07b1f; --amber-soft:#fdf0e1; --red:#c0392b; --red-soft:#fdecea;
+    --blue:#1d5fa8; --blue-soft:#e6effa; --radius:14px;
+    --shadow:0 10px 28px rgba(18,40,24,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101612; --surface:#1a221c; --surface-2:#232d26; --ink:#edf3ee; --muted:#a7b8ab;
+      --line:#334138; --green:#4cc27a; --green-dark:#79d99c; --green-soft:#1e3325;
+      --amber:#f09a44; --amber-soft:#3a2a18; --red:#f08072; --red-soft:#3d201c;
+      --blue:#7db3ec; --blue-soft:#1d2f45; --shadow:0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55}
+  button,[role="button"],select,input{font:inherit}
+  button{min-height:44px;cursor:pointer}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px 56px}
+
+  /* ---------- Cabeçalho ---------- */
+  header.hero{
+    background:var(--green-dark);color:#fff;
+    background-image:radial-gradient(circle at 88% 18%, rgba(255,255,255,.14) 0 90px, transparent 91px),radial-gradient(circle at 96% 90%, rgba(224,123,31,.45) 0 60px, transparent 61px);
+  }
+  @media (prefers-color-scheme: dark){ header.hero{background-color:#123524} }
+  .hero-in{max-width:1120px;margin:0 auto;padding:34px 18px 26px}
+  .hero-tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+  .hero h1{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(1.9rem,5.4vw,3.1rem);line-height:1.05;margin:14px 0 10px;max-width:16ch}
+  .hero p{margin:0;max-width:58ch;color:#dcefe2;font-size:1.02rem}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .hero-stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 14px;min-width:128px}
+  .hero-stat b{display:block;font-family:"Archivo",sans-serif;font-size:1.25rem;line-height:1.1}
+  .hero-stat span{font-size:.8rem;color:#cfe6d6}
+
+  /* ---------- Abas ---------- */
+  nav.tabs{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+  .tabs-in{max-width:1120px;margin:0 auto;padding:0 18px;display:flex;gap:8px;flex-wrap:wrap}
+  .tab{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 18px;font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;gap:8px}
+  .tab .n{background:var(--surface-2);border-radius:999px;width:24px;height:24px;display:inline-grid;place-items:center;font-size:.78rem;font-family:"JetBrains Mono",monospace}
+  .tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  .tab[aria-selected="true"] .n{background:rgba(255,255,255,.25)}
+  .tab:focus-visible,.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+  main section.panel{display:none;padding-top:28px}
+  main section.panel.active{display:block}
+  h2{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(1.35rem,3.4vw,1.8rem);line-height:1.15;margin:0 0 6px}
+  h3{font-family:"Archivo",sans-serif;font-weight:700;font-size:1.05rem;margin:0 0 6px}
+  .lead{color:var(--muted);margin:0 0 20px;max-width:64ch}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .grid{display:grid;gap:14px}
+  .grid.c3{grid-template-columns:repeat(3,1fr)}
+  .grid.c2{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:820px){.grid.c3,.grid.c2{grid-template-columns:1fr}}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .card .k{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:8px}
+
+  /* Hierarquia */
+  .tree{display:flex;flex-direction:column;gap:0;margin-top:6px}
+  .tree-row{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--line);background:var(--surface)}
+  .tree-row:first-child{border-radius:12px 12px 0 0}
+  .tree-row:last-child{border-radius:0 0 12px 12px}
+  .tree-row + .tree-row{border-top:none}
+  .tree-row .lvl{font-family:"JetBrains Mono",monospace;font-size:.7rem;font-weight:700;background:var(--green-soft);color:var(--green-dark);border-radius:6px;padding:3px 8px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){.tree-row .lvl{color:var(--green)}}
+  .tree-row b{font-size:.98rem}
+  .tree-row span.ex{color:var(--muted);font-size:.88rem;margin-left:auto;text-align:right}
+  .arrow{align-self:center;color:var(--muted);font-size:.8rem;line-height:1;padding:2px 0 2px 26px}
+
+  table{width:100%;border-collapse:collapse;font-size:.93rem}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:"Archivo",sans-serif;font-size:.82rem;letter-spacing:.03em}
+  tr:last-child td{border-bottom:none}
+  .table-scroll{overflow-x:auto}
+  @media (max-width:640px){
+    .table-scroll table{min-width:0}
+    .table-scroll thead{display:none}
+    .table-scroll tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+    .table-scroll td{display:block;border:none;padding:3px 12px}
+    .table-scroll td::before{content:attr(data-h);display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  }
+
+  /* ---------- Classificar ---------- */
+  .scorebar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+  .score-pill{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.92rem}
+  .score-pill b{font-family:"JetBrains Mono",monospace;color:var(--green)}
+  .progress{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-bottom:18px;border:1px solid var(--line)}
+  .progress i{display:block;height:100%;background:var(--green);width:0%;transition:width .35s ease}
+  .prod-stage{text-align:center;padding:28px 20px}
+  .prod-stage .dept-hint{font-size:.85rem;color:var(--muted)}
+  .prod-name{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(1.5rem,4.5vw,2.2rem);margin:8px 0 2px}
+  .prod-meta{font-family:"JetBrains Mono",monospace;font-size:.85rem;color:var(--muted)}
+  .prod-emoji{font-size:3rem;line-height:1.1}
+  .cat-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+  @media (max-width:640px){.cat-btns{grid-template-columns:repeat(2,1fr)}}
+  .cat-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px 10px;font-weight:700;font-size:.95rem}
+  .cat-btn:hover{border-color:var(--green)}
+  .cat-btn.right{background:var(--green-soft);border-color:var(--green);color:var(--green-dark)}
+  @media (prefers-color-scheme: dark){.cat-btn.right{color:var(--green)}}
+  .cat-btn.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+  .cat-btn:disabled{cursor:default;opacity:.92}
+  .feedback{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:.95rem;display:none;text-align:left}
+  .feedback.show{display:block}
+  .feedback.ok{background:var(--green-soft)}
+  .feedback.no{background:var(--red-soft)}
+  .feedback b{display:block;margin-bottom:2px}
+  .btn{border:none;border-radius:12px;padding:11px 22px;font-weight:700;background:var(--green);color:#fff;font-size:.98rem}
+  .btn:hover{background:var(--green-dark)}
+  @media (prefers-color-scheme: dark){.btn{color:#0c1a10}.btn:hover{background:var(--green);filter:brightness(1.1)}}
+  .btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--green);background:var(--surface)}
+  .btn.amber{background:var(--amber);color:#fff}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .center{text-align:center}
+  .big-score{font-family:"Archivo",sans-serif;font-weight:900;font-size:2.6rem;line-height:1;color:var(--green)}
+
+  /* ---------- PDV ---------- */
+  .pdv-layout{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start}
+  @media (max-width:900px){.pdv-layout{grid-template-columns:1fr}}
+  .pdv-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pdv-tools input[type="search"]{flex:1 1 200px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:9px 14px;background:var(--surface);color:var(--ink)}
+  .chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.88rem;min-height:40px}
+  .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  .catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .prod{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:14px 12px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:2px;min-height:44px}
+  .prod:hover{border-color:var(--green)}
+  .prod .pe{font-size:1.7rem}
+  .prod b{font-size:.92rem;line-height:1.25}
+  .prod .pc{font-size:.72rem;color:var(--muted);font-family:"JetBrains Mono",monospace}
+  .prod .pp{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--green);margin-top:4px}
+  .prod .pdept{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--amber)}
+  .caixa{position:sticky;top:76px}
+  @media (max-width:900px){.caixa{position:static}}
+  .caixa-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .caixa-head .dot{width:10px;height:10px;border-radius:50%;background:var(--green);display:inline-block;margin-right:7px}
+  .cart-list{list-style:none;margin:0;padding:0}
+  .cart-list li{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .cart-list li:last-child{border-bottom:none}
+  .cart-list .nm{flex:1;font-size:.92rem;line-height:1.3}
+  .cart-list .nm small{display:block;color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:.72rem}
+  .qty{display:flex;align-items:center;gap:4px}
+  .qty button{width:36px;height:36px;min-height:36px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;font-size:1rem;line-height:1}
+  .qty b{min-width:20px;text-align:center;font-family:"JetBrains Mono",monospace}
+  .cart-list .vl{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.9rem;white-space:nowrap}
+  .empty-cart{color:var(--muted);text-align:center;padding:22px 6px;font-size:.93rem}
+  .totals{margin-top:14px;border-top:2px solid var(--line);padding-top:12px;font-size:.95rem}
+  .totals .row{display:flex;justify-content:space-between;padding:3px 0}
+  .totals .row.grand{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.3rem;padding-top:8px}
+  .totals .row span:last-child{font-family:"JetBrains Mono",monospace}
+  .field{margin-top:12px}
+  .field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:5px}
+  .field select,.field input{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--surface);color:var(--ink)}
+  .disc-btns{display:flex;gap:6px}
+  .disc-btns .chip{flex:1}
+  .troco-box{margin-top:12px;background:var(--amber-soft);border-radius:12px;padding:12px 14px;font-size:.95rem;display:none}
+  .troco-box.show{display:block}
+  .troco-box b{font-family:"JetBrains Mono",monospace}
+  .caixa-actions{display:flex;gap:8px;margin-top:16px}
+  .caixa-actions .btn{flex:1}
+  .msg{margin-top:12px;font-size:.92rem;border-radius:12px;padding:11px 14px;display:none}
+  .msg.show{display:block}
+  .msg.err{background:var(--red-soft);color:var(--red)}
+  .msg.ok{background:var(--green-soft)}
+
+  /* Cupom */
+  .receipt-wrap{display:none;margin-top:16px}
+  .receipt-wrap.show{display:block}
+  .receipt{background:#fffdf4;color:#222;font-family:"JetBrains Mono",monospace;font-size:.8rem;line-height:1.5;max-width:360px;margin:0 auto;padding:20px 18px;border-radius:4px;box-shadow:var(--shadow);white-space:pre-wrap;word-break:break-word}
+  @media (prefers-color-scheme: dark){.receipt{background:#f7f2df;color:#222}}
+  .receipt-actions{text-align:center;margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+  /* ---------- Quiz ---------- */
+  .quiz-card{max-width:680px;margin:0 auto}
+  .quiz-q{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.2rem;line-height:1.3;margin:4px 0 16px}
+  .quiz-opts{display:grid;gap:9px}
+  .quiz-opt{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:13px 16px;text-align:left;font-size:.97rem;display:flex;gap:10px;align-items:flex-start}
+  .quiz-opt .lt{font-family:"JetBrains Mono",monospace;font-weight:700;background:var(--surface-2);border-radius:7px;width:26px;height:26px;display:grid;place-items:center;flex:none;font-size:.82rem}
+  .quiz-opt.right{background:var(--green-soft);border-color:var(--green)}
+  .quiz-opt.wrong{background:var(--red-soft);border-color:var(--red)}
+  .quiz-opt:disabled{cursor:default}
+  .quiz-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+  .tip{background:var(--blue-soft);border-radius:12px;padding:14px 16px;font-size:.94rem;margin-top:22px}
+  .tip b{color:var(--blue)}
+  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.88rem}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <span class="hero-tag">Gestão e Comércio · Educação Profissional</span>
+    <h1>PDV e Categorização de Produtos na prática</h1>
+    <p>Aprenda como os produtos são organizados na loja, treine a classificação por departamentos e opere um caixa de verdade: passar produtos, dar desconto, receber o pagamento e fechar a venda com cupom.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>4</b><span>formas de praticar</span></div>
+      <div class="hero-stat"><b>24</b><span>produtos para classificar</span></div>
+      <div class="hero-stat"><b>18</b><span>itens no caixa simulado</span></div>
+      <div class="hero-stat"><b>10</b><span>perguntas no quiz final</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Módulos do aplicativo">
+  <div class="tabs-in" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="aprender"><span class="n">1</span> Aprender</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="classificar"><span class="n">2</span> Classificar produtos</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="pdv"><span class="n">3</span> Simulador de PDV</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="quiz"><span class="n">4</span> Quiz</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ APRENDER ============ -->
+  <section class="panel active" id="panel-aprender" role="tabpanel">
+    <h2>O que é o PDV?</h2>
+    <p class="lead">PDV é a sigla de <strong>Ponto de Venda</strong>: o lugar onde a venda se concretiza — na loja física, é a frente de caixa. É também o nome do sistema (programa + equipamentos) que registra os produtos, calcula o total, recebe o pagamento e emite o cupom. Para o PDV funcionar bem, cada produto precisa estar <strong>cadastrado e categorizado</strong> do jeito certo.</p>
+
+    <div class="grid c3">
+      <div class="card">
+        <span class="k">Equipamentos</span>
+        <h3>O que tem numa frente de caixa</h3>
+        <p>Computador ou terminal com o sistema de PDV, leitor de código de barras, impressora de cupom, gaveta de dinheiro, balança (para produtos por peso), maquininha de cartão (TEF/POS) e, em muitos mercados, o monitor do cliente.</p>
+      </div>
+      <div class="card">
+        <span class="k">A venda passo a passo</span>
+        <h3>Como uma venda acontece</h3>
+        <p>1) O operador bipa ou digita o código de cada produto. 2) O sistema busca preço e categoria no cadastro. 3) O cliente paga em dinheiro, cartão ou Pix. 4) O sistema calcula o troco, baixa o estoque e emite o cupom fiscal (NFC-e).</p>
+      </div>
+      <div class="card">
+        <span class="k">Por que categorizar?</span>
+        <h3>Categoria organiza tudo</h3>
+        <p>A categorização define onde o produto fica na loja, em qual relatório de vendas ele aparece, quais impostos e promoções se aplicam e como o estoque é controlado. Produto na categoria errada = relatório errado, estoque errado e cliente perdido procurando na prateleira errada.</p>
+      </div>
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="grid c2">
+      <div class="card">
+        <h3>A hierarquia da categorização</h3>
+        <p style="margin-bottom:14px">Toda loja organiza o sortimento do maior para o menor. Veja com um exemplo real:</p>
+        <div class="tree">
+          <div class="tree-row"><span class="lvl">NÍVEL 1</span><b>Departamento</b><span class="ex">Alimentos</span></div>
+          <div class="arrow">↓ divide-se em</div>
+          <div class="tree-row"><span class="lvl">NÍVEL 2</span><b>Categoria</b><span class="ex">Mercearia seca</span></div>
+          <div class="arrow">↓ divide-se em</div>
+          <div class="tree-row"><span class="lvl">NÍVEL 3</span><b>Subcategoria</b><span class="ex">Grãos e cereais</span></div>
+          <div class="arrow">↓ divide-se em</div>
+          <div class="tree-row"><span class="lvl">PRODUTO</span><b>Item / SKU</b><span class="ex">Arroz branco tipo 1 — pacote 5 kg</span></div>
+        </div>
+        <p style="margin-top:14px"><strong>SKU</strong> (Stock Keeping Unit) é o código interno que identifica cada variação de produto: marca, tamanho, cor ou sabor diferentes = SKU diferente. Já o <strong>código de barras (EAN-13)</strong> é o código universal impresso na embalagem, lido pelo scanner do caixa.</p>
+      </div>
+
+      <div class="card">
+        <h3>Critérios para classificar um produto</h3>
+        <p style="margin-bottom:10px">Na dúvida, o profissional se pergunta:</p>
+        <table>
+          <tr><th>Critério</th><th>Pergunta-guia</th></tr>
+          <tr><td><strong>Natureza</strong></td><td data-h="Pergunta-guia">O que o produto é? (alimento, cosmético, produto de limpeza…)</td></tr>
+          <tr><td><strong>Uso</strong></td><td data-h="Pergunta-guia">Para que ele serve e onde o cliente espera encontrá-lo?</td></tr>
+          <tr><td><strong>Perecibilidade</strong></td><td data-h="Pergunta-guia">Precisa de refrigeração ou tem validade curta? Vai para Frios/Perecíveis.</td></tr>
+          <tr><td><strong>Público</strong></td><td data-h="Pergunta-guia">É infantil, feminino, pet, profissional?</td></tr>
+          <tr><td><strong>Complementaridade</strong></td><td data-h="Pergunta-guia">Ele é comprado junto com outro? (ex.: pilha junto de brinquedos e eletrônicos)</td></tr>
+        </table>
+        <div class="tip"><b>Na loja:</b> a categorização aparece no <strong>planograma</strong> — o mapa que define em qual gôndola, prateleira e altura cada categoria fica. Produtos na altura dos olhos vendem mais; por isso esse espaço é disputado pelas categorias de maior margem.</div>
+      </div>
+    </div>
+
+    <div style="height:16px"></div>
+
+    <div class="card">
+      <h3>Os departamentos deste aplicativo</h3>
+      <p style="margin-bottom:12px">Nos exercícios e no caixa simulado, você vai trabalhar com estes 6 departamentos:</p>
+      <div class="table-scroll">
+      <table>
+        <tr><th>Departamento</th><th>O que entra</th><th>Exemplos</th></tr>
+        <tr><td data-h="Departamento"><strong>Mercearia</strong></td><td data-h="O que entra">Alimentos secos, de prateleira, longa validade</td><td data-h="Exemplos">Arroz, feijão, macarrão, azeite, café</td></tr>
+        <tr><td data-h="Departamento"><strong>Bebidas</strong></td><td data-h="O que entra">Líquidos para consumo, alcoólicos ou não</td><td data-h="Exemplos">Refrigerante, suco, água mineral, cerveja</td></tr>
+        <tr><td data-h="Departamento"><strong>Frios e Perecíveis</strong></td><td data-h="O que entra">Exigem refrigeração e têm validade curta</td><td data-h="Exemplos">Queijo, iogurte, manteiga, presunto</td></tr>
+        <tr><td data-h="Departamento"><strong>Higiene e Beleza</strong></td><td data-h="O que entra">Cuidados com o corpo, cabelo e boca</td><td data-h="Exemplos">Shampoo, sabonete, creme dental, desodorante</td></tr>
+        <tr><td data-h="Departamento"><strong>Limpeza</strong></td><td data-h="O que entra">Produtos para limpar casa, roupas e louças</td><td data-h="Exemplos">Detergente, desinfetante, sabão em pó, água sanitária</td></tr>
+        <tr><td data-h="Departamento"><strong>Casa e Utilidades</strong></td><td data-h="O que entra">Utensílios e itens duráveis para o lar</td><td data-h="Exemplos">Panela, copos, toalha de banho, vela</td></tr>
+      </table>
+      </div>
+      <p style="margin-top:14px">Aprendeu? Vá para a aba <strong>Classificar produtos</strong> e treine com 24 itens reais de loja.</p>
+    </div>
+  </section>
+
+  <!-- ============ CLASSIFICAR ============ -->
+  <section class="panel" id="panel-classificar" role="tabpanel">
+    <h2>Classifique o produto</h2>
+    <p class="lead">Um produto de cada vez: toque no departamento correto. Repare que a natureza, o uso e a perecibilidade do item são as pistas — igualzinho ao cadastro de produtos de uma loja de verdade.</p>
+
+    <div id="class-game">
+      <div class="scorebar">
+        <span class="score-pill">Produto <b id="cl-pos">1</b> de <b>24</b></span>
+        <span class="score-pill">Acertos <b id="cl-score">0</b></span>
+        <span class="score-pill">Sequência <b id="cl-streak">0</b> 🔥</span>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="cl-bar"></i></div>
+      <div class="card prod-stage">
+        <div class="prod-emoji" id="cl-emoji" aria-hidden="true">🍚</div>
+        <div class="prod-name" id="cl-name">Arroz branco tipo 1 — 5 kg</div>
+        <div class="prod-meta" id="cl-meta">EAN 7891000100103 · SKU 1001</div>
+        <p class="dept-hint" style="margin-top:10px">Em qual departamento ele entra?</p>
+        <div class="cat-btns" id="cl-btns"></div>
+        <div class="feedback" id="cl-feedback" role="status"></div>
+        <div style="margin-top:16px">
+          <button class="btn" id="cl-next" style="display:none">Próximo produto →</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="class-end" class="card center" style="display:none">
+      <p style="color:var(--muted);margin:0">Você classificou os 24 produtos</p>
+      <div class="big-score" id="cl-final">0/24</div>
+      <p id="cl-msg" style="max-width:46ch;margin:10px auto 18px"></p>
+      <button class="btn" id="cl-restart">Jogar de novo (embaralhar)</button>
+      <button class="btn ghost" data-goto="pdv">Ir para o simulador de PDV</button>
+    </div>
+  </section>
+
+  <!-- ============ PDV ============ -->
+  <section class="panel" id="panel-pdv" role="tabpanel">
+    <h2>Simulador de PDV — frente de caixa</h2>
+    <p class="lead">Você é o operador de caixa. Toque nos produtos para bipar, ajuste as quantidades, aplique desconto se a loja autorizar, escolha a forma de pagamento e finalize a venda para emitir o cupom.</p>
+
+    <div class="pdv-layout">
+      <div>
+        <div class="pdv-tools">
+          <input type="search" id="pdv-search" placeholder="Buscar produto ou digitar código de barras…" aria-label="Buscar produto" />
+        </div>
+        <div class="pdv-tools" id="pdv-filters" role="group" aria-label="Filtrar por departamento"></div>
+        <div class="catalog" id="pdv-catalog"></div>
+        <p id="pdv-none" style="display:none;color:var(--muted);margin-top:12px">Nenhum produto encontrado. Tente outro nome ou código.</p>
+      </div>
+
+      <div class="card caixa" aria-label="Caixa">
+        <div class="caixa-head">
+          <h3 style="margin:0"><span class="dot"></span>Caixa 01 — livre</h3>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted)" id="sale-num">Venda nº 1</span>
+        </div>
+        <ul class="cart-list" id="cart-list"></ul>
+        <div class="empty-cart" id="cart-empty">Nenhum produto bipado ainda.<br>Toque em um produto ao lado para começar a venda.</div>
+
+        <div class="totals">
+          <div class="row"><span>Subtotal</span><span id="t-sub">R$ 0,00</span></div>
+          <div class="row"><span>Desconto</span><span id="t-disc">− R$ 0,00</span></div>
+          <div class="row grand"><span>Total</span><span id="t-total">R$ 0,00</span></div>
+        </div>
+
+        <div class="field">
+          <label>Desconto autorizado (%)</label>
+          <div class="disc-btns" id="disc-btns">
+            <button class="chip" data-disc="0" aria-pressed="true">0%</button>
+            <button class="chip" data-disc="5" aria-pressed="false">5%</button>
+            <button class="chip" data-disc="10" aria-pressed="false">10%</button>
+            <button class="chip" data-disc="15" aria-pressed="false">15%</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pay-method">Forma de pagamento</label>
+          <select id="pay-method">
+            <option value="dinheiro">Dinheiro</option>
+            <option value="pix">Pix</option>
+            <option value="credito">Cartão de crédito</option>
+            <option value="debito">Cartão de débito</option>
+          </select>
+        </div>
+
+        <div class="field" id="cash-field">
+          <label for="cash-given">Valor recebido (R$)</label>
+          <input type="number" id="cash-given" inputmode="decimal" min="0" step="0.01" placeholder="Ex.: 100,00" />
+        </div>
+
+        <div class="troco-box" id="troco-box">Troco a devolver: <b id="troco-val">R$ 0,00</b></div>
+        <div class="msg" id="pdv-msg" role="status"></div>
+
+        <div class="caixa-actions">
+          <button class="btn ghost" id="btn-cancel">Cancelar venda</button>
+          <button class="btn amber" id="btn-finish">Finalizar venda</button>
+        </div>
+
+        <div class="receipt-wrap" id="receipt-wrap">
+          <div class="receipt" id="receipt"></div>
+          <div class="receipt-actions">
+            <button class="btn" id="btn-new-sale">Nova venda</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip"><b>Boa prática de caixa:</b> confira sempre o troco com o cliente antes de fechar a gaveta, anuncie o total em voz alta e só finalize a venda depois de confirmar a forma de pagamento. Erro no caixa vira <strong>quebra de caixa</strong> — diferença que sobra ou falta no fechamento do dia.</div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="panel" id="panel-quiz" role="tabpanel">
+    <h2>Quiz — PDV e categorização</h2>
+    <p class="lead">Dez perguntas para fechar a aula. Responda, veja a explicação de cada uma e confira seu resultado no final.</p>
+
+    <div class="card quiz-card" id="quiz-box">
+      <div class="scorebar" style="margin-bottom:10px">
+        <span class="score-pill">Pergunta <b id="q-pos">1</b> de <b>10</b></span>
+        <span class="score-pill">Acertos <b id="q-score">0</b></span>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="q-bar"></i></div>
+      <div class="quiz-q" id="q-text"></div>
+      <div class="quiz-opts" id="q-opts"></div>
+      <div class="feedback" id="q-feedback" role="status"></div>
+      <div class="quiz-foot">
+        <span style="color:var(--muted);font-size:.88rem" id="q-hint">Escolha uma alternativa.</span>
+        <button class="btn" id="q-next" style="display:none">Próxima →</button>
+      </div>
+    </div>
+
+    <div class="card quiz-card center" id="quiz-end" style="display:none">
+      <p style="color:var(--muted);margin:0">Resultado final</p>
+      <div class="big-score" id="q-final">0/10</div>
+      <p id="q-msg" style="max-width:46ch;margin:10px auto 18px"></p>
+      <button class="btn" id="q-restart">Refazer o quiz</button>
+      <button class="btn ghost" data-goto="classificar">Treinar classificação</button>
+    </div>
+  </section>
+
+  <footer>
+    Material de prática para aulas de Gestão e Comércio — os produtos, preços e a loja do cupom são fictícios e servem só para treinar. Bom trabalho, turma!
+  </footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var money = function(v){ return "R$ " + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
+
+/* ---------- Abas ---------- */
+var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+function openTab(name){
+  tabs.forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-tab")===name ? "true":"false"); });
+  document.querySelectorAll("main section.panel").forEach(function(p){ p.classList.toggle("active", p.id==="panel-"+name); });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+tabs.forEach(function(t){ t.addEventListener("click", function(){ openTab(t.getAttribute("data-tab")); }); });
+document.querySelectorAll("[data-goto]").forEach(function(b){ b.addEventListener("click", function(){ openTab(b.getAttribute("data-goto")); }); });
+
+/* ---------- Dados ---------- */
+var DEPTS = ["Mercearia","Bebidas","Frios e Perecíveis","Higiene e Beleza","Limpeza","Casa e Utilidades"];
+var PRODUCTS = [
+  {n:"Arroz branco tipo 1 — 5 kg", e:"🍚", d:"Mercearia", why:"É um grão seco, de longa validade e fica na prateleira: mercearia seca."},
+  {n:"Refrigerante de cola — 2 L", e:"🥤", d:"Bebidas", why:"Líquido para consumo vai para Bebidas, mesmo vendido em temperatura ambiente."},
+  {n:"Shampoo anticaspa — 300 ml", e:"🧴", d:"Higiene e Beleza", why:"É cuidado com o cabelo: higiene e beleza pessoal."},
+  {n:"Queijo muçarela fatiado — 150 g", e:"🧀", d:"Frios e Perecíveis", why:"Precisa de refrigeração e vence rápido: frios e perecíveis."},
+  {n:"Desinfetante pinho — 1 L", e:"🧽", d:"Limpeza", why:"Serve para limpar a casa, não o corpo: departamento de Limpeza."},
+  {n:"Panela antiaderente — 24 cm", e:"🍳", d:"Casa e Utilidades", why:"Utensílio durável de cozinha: casa e utilidades."},
+  {n:"Feijão carioca — 1 kg", e:"🫘", d:"Mercearia", why:"Grão seco de prateleira, subcategoria grãos e cereais da Mercearia."},
+  {n:"Suco de laranja integral — 1 L", e:"🧃", d:"Bebidas", why:"Bebida pronta para consumo: departamento de Bebidas."},
+  {n:"Creme dental menta — 90 g", e:"🪥", d:"Higiene e Beleza", why:"Higiene bucal faz parte de Higiene e Beleza."},
+  {n:"Iogurte natural — 170 g", e:"🥛", d:"Frios e Perecíveis", why:"Derivado de leite refrigerado e de validade curta: frios e perecíveis."},
+  {n:"Água sanitária — 1 L", e:"🧪", d:"Limpeza", why:"Produto de limpeza e desinfecção de ambientes: Limpeza. Atenção: nunca fica junto de alimentos!"},
+  {n:"Toalha de banho — algodão", e:"🛁", d:"Casa e Utilidades", why:"Enxoval da casa é item durável: casa e utilidades, não higiene."},
+  {n:"Café torrado e moído — 500 g", e:"☕", d:"Mercearia", why:"Alimento seco de prateleira: Mercearia."},
+  {n:"Cerveja pilsen — lata 350 ml", e:"🍺", d:"Bebidas", why:"Bebida alcoólica também é Bebidas (venda proibida para menores de 18 anos)."},
+  {n:"Sabonete em barra — 85 g", e:"🧼", d:"Higiene e Beleza", why:"Higiene do corpo: Higiene e Beleza — diferente do sabão, que é de Limpeza."},
+  {n:"Manteiga com sal — 200 g", e:"🧈", d:"Frios e Perecíveis", why:"Precisa ficar refrigerada: frios e perecíveis."},
+  {n:"Sabão em pó — 800 g", e:"🫧", d:"Limpeza", why:"É para lavar roupas: Limpeza. Não confundir com sabonete, que é higiene pessoal."},
+  {n:"Jogo de copos de vidro — 6 un.", e:"🥛", d:"Casa e Utilidades", why:"Utensílio durável da cozinha: casa e utilidades."},
+  {n:"Macarrão espaguete — 500 g", e:"🍝", d:"Mercearia", why:"Massa seca de longa validade: Mercearia."},
+  {n:"Água mineral sem gás — 1,5 L", e:"💧", d:"Bebidas", why:"Água é bebida: departamento de Bebidas."},
+  {n:"Desodorante aerossol — 150 ml", e:"🌿", d:"Higiene e Beleza", why:"Cuidado pessoal: Higiene e Beleza."},
+  {n:"Presunto cozido fatiado — 200 g", e:"🍖", d:"Frios e Perecíveis", why:"Frio embutido, refrigerado e perecível: frios e perecíveis."},
+  {n:"Detergente de louças — 500 ml", e:"🍽️", d:"Limpeza", why:"Limpa louças, não o corpo: departamento de Limpeza."},
+  {n:"Vela aromática — 1 un.", e:"🕯️", d:"Casa e Utilidades", why:"Item de decoração e uso doméstico durável: casa e utilidades."}
+];
+PRODUCTS.forEach(function(p,i){ p.ean = "789" + (1000100100 + i*137); p.sku = 1001 + i; });
+
+/* ---------- Jogo de classificação ---------- */
+var clOrder = [], clIdx = 0, clScore = 0, clStreak = 0, clLocked = false;
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function clStart(){
+  clOrder = shuffle(PRODUCTS.slice()); clIdx=0; clScore=0; clStreak=0;
+  $("class-game").style.display="block"; $("class-end").style.display="none";
+  clRender();
+}
+function clRender(){
+  clLocked = false;
+  var p = clOrder[clIdx];
+  $("cl-pos").textContent = clIdx+1;
+  $("cl-score").textContent = clScore;
+  $("cl-streak").textContent = clStreak;
+  $("cl-bar").style.width = (clIdx/PRODUCTS.length*100) + "%";
+  $("cl-emoji").textContent = p.e;
+  $("cl-name").textContent = p.n;
+  $("cl-meta").textContent = "EAN " + p.ean + " · SKU " + p.sku;
+  $("cl-next").style.display = "none";
+  var fb = $("cl-feedback"); fb.className = "feedback"; fb.innerHTML = "";
+  var box = $("cl-btns"); box.innerHTML = "";
+  DEPTS.forEach(function(d){
+    var b = document.createElement("button");
+    b.className = "cat-btn"; b.textContent = d;
+    b.addEventListener("click", function(){ clAnswer(d, b); });
+    box.appendChild(b);
+  });
+}
+function clAnswer(choice, btn){
+  if(clLocked) return; clLocked = true;
+  var p = clOrder[clIdx];
+  var right = choice === p.d;
+  var fb = $("cl-feedback");
+  Array.prototype.forEach.call($("cl-btns").children, function(b){
+    b.disabled = true;
+    if(b.textContent === p.d) b.classList.add("right");
+  });
+  if(right){ clScore++; clStreak++; fb.className = "feedback show ok"; fb.innerHTML = "<b>✅ Correto — " + p.d + "!</b>" + p.why; }
+  else { clStreak = 0; btn.classList.add("wrong"); fb.className = "feedback show no"; fb.innerHTML = "<b>❌ Não é aí — o correto é " + p.d + ".</b>" + p.why; }
+  $("cl-score").textContent = clScore;
+  $("cl-streak").textContent = clStreak;
+  $("cl-bar").style.width = ((clIdx+1)/PRODUCTS.length*100) + "%";
+  var nx = $("cl-next");
+  nx.textContent = clIdx === clOrder.length-1 ? "Ver resultado →" : "Próximo produto →";
+  nx.style.display = "inline-block";
+}
+$("cl-next").addEventListener("click", function(){
+  clIdx++;
+  if(clIdx >= clOrder.length){
+    $("class-game").style.display = "none";
+    $("class-end").style.display = "block";
+    $("cl-final").textContent = clScore + "/" + PRODUCTS.length;
+    var pct = clScore / PRODUCTS.length;
+    $("cl-msg").textContent = pct === 1 ? "Perfeito! Você já classifica como um profissional de cadastro de produtos. 🏆" :
+      pct >= 0.75 ? "Muito bem! Só revisar os casos parecidos — como sabonete (higiene) x sabão (limpeza) — e você chega lá." :
+      pct >= 0.5 ? "Bom começo! Releia os critérios de classificação na aba Aprender e tente de novo." :
+      "Sem problema: errar aqui é de graça. Volte à aba Aprender, veja a tabela de departamentos e jogue outra vez.";
+  } else clRender();
+});
+$("cl-restart").addEventListener("click", clStart);
+clStart();
+
+/* ---------- Simulador de PDV ---------- */
+var CATALOG = [
+  {n:"Arroz branco 5 kg", d:"Mercearia", p:24.90, e:"🍚"},
+  {n:"Feijão carioca 1 kg", d:"Mercearia", p:8.49, e:"🫘"},
+  {n:"Café moído 500 g", d:"Mercearia", p:16.90, e:"☕"},
+  {n:"Macarrão espaguete 500 g", d:"Mercearia", p:4.79, e:"🍝"},
+  {n:"Refrigerante cola 2 L", d:"Bebidas", p:9.99, e:"🥤"},
+  {n:"Suco de laranja 1 L", d:"Bebidas", p:7.50, e:"🧃"},
+  {n:"Água mineral 1,5 L", d:"Bebidas", p:3.25, e:"💧"},
+  {n:"Queijo muçarela 150 g", d:"Frios e Perecíveis", p:11.90, e:"🧀"},
+  {n:"Iogurte natural 170 g", d:"Frios e Perecíveis", p:3.89, e:"🥛"},
+  {n:"Manteiga com sal 200 g", d:"Frios e Perecíveis", p:13.50, e:"🧈"},
+  {n:"Shampoo 300 ml", d:"Higiene e Beleza", p:18.90, e:"🧴"},
+  {n:"Sabonete 85 g", d:"Higiene e Beleza", p:2.99, e:"🧼"},
+  {n:"Creme dental 90 g", d:"Higiene e Beleza", p:6.49, e:"🪥"},
+  {n:"Detergente 500 ml", d:"Limpeza", p:2.79, e:"🍽️"},
+  {n:"Desinfetante 1 L", d:"Limpeza", p:6.99, e:"🧽"},
+  {n:"Sabão em pó 800 g", d:"Limpeza", p:12.90, e:"🫧"},
+  {n:"Panela antiaderente 24 cm", d:"Casa e Utilidades", p:59.90, e:"🍳"},
+  {n:"Toalha de banho", d:"Casa e Utilidades", p:29.90, e:"🛁"}
+];
+CATALOG.forEach(function(p,i){ p.ean = "789" + (2000200200 + i*251); });
+
+var cart = {}; /* ean -> qty */
+var discount = 0, saleCount = 1, filterDept = "Todos";
+
+var filtersBox = $("pdv-filters");
+["Todos"].concat(DEPTS).forEach(function(d){
+  var b = document.createElement("button");
+  b.className = "chip"; b.textContent = d; b.setAttribute("aria-pressed", d==="Todos" ? "true":"false");
+  b.addEventListener("click", function(){
+    filterDept = d;
+    Array.prototype.forEach.call(filtersBox.children, function(c){ c.setAttribute("aria-pressed", c.textContent===d ? "true":"false"); });
+    renderCatalog();
+  });
+  filtersBox.appendChild(b);
+});
+
+function renderCatalog(){
+  var q = $("pdv-search").value.trim().toLowerCase();
+  var box = $("pdv-catalog"); box.innerHTML = ""; var any = false;
+  CATALOG.forEach(function(p){
+    if(filterDept !== "Todos" && p.d !== filterDept) return;
+    if(q && p.n.toLowerCase().indexOf(q) === -1 && String(p.ean).indexOf(q) === -1) return;
+    any = true;
+    var b = document.createElement("button");
+    b.className = "prod";
+    b.innerHTML = '<span class="pe" aria-hidden="true">' + p.e + '</span><b>' + p.n + '</b>' +
+      '<span class="pdept">' + p.d + '</span><span class="pc">EAN ' + p.ean + '</span>' +
+      '<span class="pp">' + money(p.p) + '</span>';
+    b.setAttribute("aria-label", "Adicionar " + p.n + " por " + money(p.p));
+    b.addEventListener("click", function(){ addToCart(p); });
+    box.appendChild(b);
+  });
+  $("pdv-none").style.display = any ? "none" : "block";
+}
+$("pdv-search").addEventListener("input", renderCatalog);
+
+function cartItems(){
+  return CATALOG.filter(function(p){ return cart[p.ean] > 0; }).map(function(p){ return {p:p, q:cart[p.ean]}; });
+}
+function totals(){
+  var sub = 0;
+  cartItems().forEach(function(it){ sub += it.p.p * it.q; });
+  var disc = sub * discount / 100;
+  return { sub: sub, disc: disc, total: sub - disc };
+}
+function addToCart(p){
+  cart[p.ean] = (cart[p.ean] || 0) + 1;
+  hideMsg(); $("receipt-wrap").classList.remove("show");
+  renderCart();
+}
+function renderCart(){
+  var list = $("cart-list"); list.innerHTML = "";
+  var items = cartItems();
+  $("cart-empty").style.display = items.length ? "none" : "block";
+  items.forEach(function(it){
+    var li = document.createElement("li");
+    li.innerHTML = '<span class="nm">' + it.p.n + '<small>' + money(it.p.p) + ' un. · ' + it.p.d + '</small></span>';
+    var qty = document.createElement("span"); qty.className = "qty";
+    var minus = document.createElement("button"); minus.textContent = "−"; minus.setAttribute("aria-label","Diminuir " + it.p.n);
+    var val = document.createElement("b"); val.textContent = it.q;
+    var plus = document.createElement("button"); plus.textContent = "+"; plus.setAttribute("aria-label","Aumentar " + it.p.n);
+    minus.addEventListener("click", function(){ cart[it.p.ean]--; if(cart[it.p.ean]<=0) delete cart[it.p.ean]; renderCart(); });
+    plus.addEventListener("click", function(){ cart[it.p.ean]++; renderCart(); });
+    qty.appendChild(minus); qty.appendChild(val); qty.appendChild(plus);
+    var vl = document.createElement("span"); vl.className = "vl"; vl.textContent = money(it.p.p * it.q);
+    li.appendChild(qty); li.appendChild(vl);
+    list.appendChild(li);
+  });
+  var t = totals();
+  $("t-sub").textContent = money(t.sub);
+  $("t-disc").textContent = "− " + money(t.disc);
+  $("t-total").textContent = money(t.total);
+  updateTroco();
+}
+Array.prototype.forEach.call($("disc-btns").children, function(b){
+  b.addEventListener("click", function(){
+    discount = parseInt(b.getAttribute("data-disc"), 10);
+    Array.prototype.forEach.call($("disc-btns").children, function(c){ c.setAttribute("aria-pressed", c===b ? "true":"false"); });
+    renderCart();
+  });
+});
+$("pay-method").addEventListener("change", function(){
+  $("cash-field").style.display = this.value === "dinheiro" ? "block" : "none";
+  updateTroco();
+});
+function updateTroco(){
+  var box = $("troco-box");
+  if($("pay-method").value !== "dinheiro"){ box.classList.remove("show"); return; }
+  var given = parseFloat($("cash-given").value);
+  var t = totals();
+  if(!isNaN(given) && t.total > 0 && given >= t.total){
+    $("troco-val").textContent = money(given - t.total);
+    box.classList.add("show");
+  } else box.classList.remove("show");
+}
+$("cash-given").addEventListener("input", updateTroco);
+
+function showMsg(txt, ok){
+  var m = $("pdv-msg"); m.textContent = txt; m.className = "msg show " + (ok ? "ok" : "err");
+}
+function hideMsg(){ $("pdv-msg").className = "msg"; }
+
+$("btn-cancel").addEventListener("click", function(){
+  cart = {}; discount = 0; $("cash-given").value = "";
+  Array.prototype.forEach.call($("disc-btns").children, function(c,i){ c.setAttribute("aria-pressed", i===0 ? "true":"false"); });
+  $("receipt-wrap").classList.remove("show");
+  renderCart(); showMsg("Venda cancelada. Caixa livre para o próximo cliente.", true);
+});
+
+$("btn-finish").addEventListener("click", function(){
+  var items = cartItems(); var t = totals();
+  if(!items.length){ showMsg("Bipe pelo menos um produto antes de finalizar a venda.", false); return; }
+  var method = $("pay-method").value;
+  var labels = { dinheiro:"Dinheiro", pix:"Pix", credito:"Cartão de crédito", debito:"Cartão de débito" };
+  var given = null, troco = 0;
+  if(method === "dinheiro"){
+    given = parseFloat($("cash-given").value);
+    if(isNaN(given)){ showMsg("Informe o valor que o cliente entregou em dinheiro.", false); return; }
+    if(given < t.total){ showMsg("Valor recebido (" + money(given) + ") é menor que o total (" + money(t.total) + "). Confira com o cliente.", false); return; }
+    troco = given - t.total;
+  }
+  /* Monta o cupom */
+  var line = "--------------------------------";
+  var out = "      MERCADO BOA PRAÇA (treino)\n      Rua do Comércio, 100 — Centro\n" + line + "\n" +
+    "CUPOM DE VENDA Nº " + saleCount + " — SEM VALOR FISCAL\n" + line + "\n";
+  items.forEach(function(it){
+    out += it.p.n + "\n  " + it.q + " x " + money(it.p.p) + "  =  " + money(it.p.p * it.q) + "  [" + it.p.d + "]\n";
+  });
+  out += line + "\nSubtotal:            " + money(t.sub) + "\n";
+  if(t.disc > 0) out += "Desconto (" + discount + "%):     − " + money(t.disc) + "\n";
+  out += "TOTAL:               " + money(t.total) + "\nPagamento:           " + labels[method] + "\n";
+  if(method === "dinheiro") out += "Valor recebido:      " + money(given) + "\nTroco:               " + money(troco) + "\n";
+  var now = new Date();
+  var pad = function(x){ return (x<10?"0":"") + x; };
+  out += line + "\n" + pad(now.getDate()) + "/" + pad(now.getMonth()+1) + "/" + now.getFullYear() + "  " +
+    pad(now.getHours()) + ":" + pad(now.getMinutes()) + " — Caixa 01\nObrigado pela preferência. Volte sempre!";
+  $("receipt").textContent = out;
+  $("receipt-wrap").classList.add("show");
+  showMsg("Venda nº " + saleCount + " finalizada! " + (method==="dinheiro" && troco>0 ? "Devolva " + money(troco) + " de troco ao cliente. " : "") + "Estoque baixado e cupom emitido.", true);
+  saleCount++;
+  cart = {}; discount = 0; $("cash-given").value = "";
+  Array.prototype.forEach.call($("disc-btns").children, function(c,i){ c.setAttribute("aria-pressed", i===0 ? "true":"false"); });
+  renderCart();
+  $("sale-num").textContent = "Venda nº " + saleCount;
+  $("receipt-wrap").scrollIntoView({behavior:"smooth", block:"nearest"});
+});
+$("btn-new-sale").addEventListener("click", function(){
+  $("receipt-wrap").classList.remove("show"); hideMsg();
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+renderCatalog(); renderCart();
+
+/* ---------- Quiz ---------- */
+var QUIZ = [
+  {q:"O que significa a sigla PDV?", opts:["Preço de Venda","Ponto de Venda","Produto em Vitrine","Plano de Vendas"], a:1, why:"PDV é Ponto de Venda: o local e o sistema onde a venda é registrada e o pagamento acontece — a frente de caixa."},
+  {q:"Qual é a ordem correta da hierarquia de categorização?", opts:["Produto → Categoria → Departamento","SKU → Subcategoria → Departamento","Departamento → Categoria → Subcategoria → Produto (SKU)","Categoria → Departamento → Produto"], a:2, why:"Do maior para o menor: Departamento, Categoria, Subcategoria e, no nível mais detalhado, o produto/SKU."},
+  {q:"O que é um SKU?", opts:["O código de barras universal da embalagem","O código interno que identifica cada variação de produto (marca, tamanho, sabor…)","O preço promocional do produto","A nota fiscal da compra"], a:1, why:"SKU identifica cada variação: o mesmo produto em tamanhos ou sabores diferentes tem SKUs diferentes. O código universal da embalagem é o EAN."},
+  {q:"Um iogurte natural deve ficar em qual departamento?", opts:["Mercearia","Bebidas","Higiene e Beleza","Frios e Perecíveis"], a:3, why:"Iogurte é derivado de leite, refrigerado e de validade curta: Frios e Perecíveis."},
+  {q:"Sabonete e sabão em pó ficam em departamentos diferentes porque…", opts:["Um é líquido e o outro é sólido","O critério é o uso: sabonete é higiene do corpo; sabão em pó é limpeza de roupas","O sabão em pó é mais caro","Eles têm marcas diferentes"], a:1, why:"O critério decisivo é o uso (e a natureza): cuidado pessoal vai para Higiene e Beleza; produto para lavar roupas vai para Limpeza."},
+  {q:"Para que serve o código de barras (EAN-13) no PDV?", opts:["Só para enfeitar a embalagem","Para o leitor identificar o produto e buscar preço e cadastro na hora da venda","Para o cliente saber a validade","Para calcular o salário do operador"], a:1, why:"Ao bipar o EAN, o sistema localiza o produto no cadastro e traz preço, categoria e controle de estoque automaticamente."},
+  {q:"O cliente pagou R$ 50,00 por uma compra de R$ 37,50 em dinheiro. Qual é o troco?", opts:["R$ 12,00","R$ 13,50","R$ 12,50","R$ 22,50"], a:2, why:"50,00 − 37,50 = 12,50. Conferir o troco antes de fechar a gaveta evita quebra de caixa."},
+  {q:"O que é o planograma?", opts:["O relatório de vendas do mês","O mapa que define onde cada categoria fica na gôndola e em qual altura","A escala de folgas da equipe","O manual da maquininha de cartão"], a:1, why:"Planograma é o desenho da exposição: gôndola, prateleira e altura de cada categoria — produtos na altura dos olhos vendem mais."},
+  {q:"Se um produto está cadastrado na categoria errada, o que acontece?", opts:["Nada, é só um detalhe interno","Relatórios de venda, estoque e promoções ficam errados","O preço dele aumenta sozinho","O cliente ganha desconto automático"], a:1, why:"A categoria alimenta relatórios, reposição de estoque, promoções e impostos. Cadastro errado = gestão errada."},
+  {q:"No fechamento do caixa, faltaram R$ 8,00 em dinheiro. Isso se chama…", opts:["Lucro","Quebra de caixa","Markup","Giro de estoque"], a:1, why:"Diferença (para mais ou para menos) entre o dinheiro físico e o registrado no sistema é quebra de caixa — por isso troco e registros precisam de atenção."}
+];
+var qIdx = 0, qScore = 0, qLocked = false;
+var LETTERS = ["A","B","C","D"];
+function qRender(){
+  qLocked = false;
+  var item = QUIZ[qIdx];
+  $("q-pos").textContent = qIdx + 1;
+  $("q-score").textContent = qScore;
+  $("q-bar").style.width = (qIdx / QUIZ.length * 100) + "%";
+  $("q-text").textContent = item.q;
+  $("q-hint").textContent = "Escolha uma alternativa.";
+  $("q-next").style.display = "none";
+  var fb = $("q-feedback"); fb.className = "feedback"; fb.innerHTML = "";
+  var box = $("q-opts"); box.innerHTML = "";
+  item.opts.forEach(function(op, i){
+    var b = document.createElement("button");
+    b.className = "quiz-opt";
+    b.innerHTML = '<span class="lt">' + LETTERS[i] + '</span><span>' + op + '</span>';
+    b.addEventListener("click", function(){ qAnswer(i, b); });
+    box.appendChild(b);
+  });
+}
+function qAnswer(i, btn){
+  if(qLocked) return; qLocked = true;
+  var item = QUIZ[qIdx];
+  var right = i === item.a;
+  Array.prototype.forEach.call($("q-opts").children, function(b, j){
+    b.disabled = true;
+    if(j === item.a) b.classList.add("right");
+  });
+  var fb = $("q-feedback");
+  if(right){ qScore++; fb.className = "feedback show ok"; fb.innerHTML = "<b>✅ Correto!</b>" + item.why; }
+  else { btn.classList.add("wrong"); fb.className = "feedback show no"; fb.innerHTML = "<b>❌ Não foi dessa vez.</b>" + item.why; }
+  $("q-score").textContent = qScore;
+  $("q-bar").style.width = ((qIdx+1) / QUIZ.length * 100) + "%";
+  $("q-hint").textContent = "";
+  var nx = $("q-next");
+  nx.textContent = qIdx === QUIZ.length - 1 ? "Ver resultado →" : "Próxima →";
+  nx.style.display = "inline-block";
+}
+$("q-next").addEventListener("click", function(){
+  qIdx++;
+  if(qIdx >= QUIZ.length){
+    $("quiz-box").style.display = "none";
+    $("quiz-end").style.display = "block";
+    $("q-final").textContent = qScore + "/" + QUIZ.length;
+    $("q-msg").textContent = qScore === 10 ? "Nota dez! Você domina PDV e categorização. 🏆" :
+      qScore >= 7 ? "Muito bem! Você já entende o essencial de frente de caixa e cadastro de produtos." :
+      qScore >= 5 ? "Bom esforço! Revise a aba Aprender — principalmente hierarquia e SKU — e tente de novo." :
+      "É assim que se aprende: volte à aba Aprender, treine a classificação e refaça o quiz.";
+  } else qRender();
+});
+$("q-restart").addEventListener("click", function(){
+  qIdx = 0; qScore = 0;
+  $("quiz-end").style.display = "none";
+  $("quiz-box").style.display = "block";
+  qRender();
+});
+qRender();
+})();
+</script>
+</body>
+</html>

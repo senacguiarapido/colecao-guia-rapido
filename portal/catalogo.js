@@ -22,6 +22,26 @@ window.PORTAL_CURSOS = [
     status: "disponivel",
     icone: "DS",
     cor: "laranja"
+  },
+  {
+    "id": "aprendizagem-supermercados",
+    "segmento": "Gestão e Comércio",
+    "curso": "Aprendizagem Profissional e Qualificação em Serviços de Supermercados",
+    "colecao": "Simuladores de Supermercados",
+    "descricao": "Prática profissional em atendimento, frente de caixa, categorização, estoque e reposição.",
+    "status": "disponivel",
+    "icone": "AS",
+    "cor": "verde"
+  },
+  {
+    "id": "tecnicas-supermercados",
+    "segmento": "Gestão e Comércio",
+    "curso": "Técnicas de Operações de Supermercados",
+    "colecao": "Simuladores de Supermercados",
+    "descricao": "Atividades interativas para treinar operações de loja, PDV, organização de produtos e controle de estoque.",
+    "status": "disponivel",
+    "icone": "TS",
+    "cor": "verde"
   }
 ];
 
@@ -91,5 +111,58 @@ window.PORTAL_MATERIAIS = [
     "data": "2026-12-21",
     "simbolo": "PY",
     "cor": "laranja"
+  },
+  {
+    "id": "sim-pdv-categorizacao",
+    "cursoIds": [
+      "aprendizagem-supermercados",
+      "tecnicas-supermercados"
+    ],
+    "assunto": "PDV e categorização",
+    "formato": "Simulador",
+    "titulo": "PDV e Categorização de Produtos",
+    "descricao": "Aprenda a classificar produtos por departamentos, simule vendas no caixa, aplique descontos e teste o conhecimento em um quiz.",
+    "palavras": "supermercado frente caixa ponto de venda categorias departamento classificação produtos compras cupom desconto quiz comércio",
+    "arquivo": "materiais/supermercados/pdv-categorizacao.html",
+    "ordem": 9,
+    "data": "2026-12-22",
+    "simbolo": "PDV",
+    "cor": "verde"
+  },
+  {
+    "id": "sim-mercado-escola",
+    "cursoIds": [
+      "aprendizagem-supermercados",
+      "tecnicas-supermercados"
+    ],
+    "assunto": "Operações de supermercado",
+    "formato": "Simulador",
+    "titulo": "Mercado Escola — Simulador de Supermercado",
+    "descricao": "Pratique cadastro de produtos, controle de estoque, abertura e fechamento de caixa, vendas e pagamentos simulados.",
+    "aviso": "Use exclusivamente nome, senha e dados fictícios. O arquivo de exportação pode conter a senha de treinamento.",
+    "palavras": "supermercado caixa PDV login cadastro produtos estoque vendas fechamento pagamentos código de barras mercado escola",
+    "arquivo": "materiais/supermercados/mercado-escola.html",
+    "ordem": 10,
+    "data": "2026-12-22",
+    "simbolo": "ME",
+    "cor": "laranja"
+  },
+  {
+    "id": "sim-repositor-inteligente",
+    "cursoIds": [
+      "aprendizagem-supermercados",
+      "tecnicas-supermercados"
+    ],
+    "assunto": "Reposição e estoque",
+    "formato": "Simulador",
+    "titulo": "Repositor Inteligente",
+    "descricao": "Simule a rotina do repositor e do líder: tarefas prioritárias, gôndolas, controle de estoque e registro de ocorrências.",
+    "aviso": "Utilize dados fictícios ou o acesso de demonstração.",
+    "palavras": "supermercado reposição repositor estoque gôndolas prateleiras tarefas validade ocorrências liderança setor",
+    "arquivo": "materiais/supermercados/repositor-inteligente.html",
+    "ordem": 11,
+    "data": "2026-12-22",
+    "simbolo": "RI",
+    "cor": "roxo"
   }
 ];
