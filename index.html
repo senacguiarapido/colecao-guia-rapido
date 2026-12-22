@@ -7,7 +7,7 @@
 <title>Portal Didático | SENAC CEP/SAJ</title>
 <link rel="icon" href="assets/images/favicon.png">
 <link rel="stylesheet" href="portal/estilo.css?v=20261222-simuladores">
-<script src="portal/catalogo.js?v=20261222-simuladores" defer></script>
+<script src="portal/catalogo.js?v=20261222-seguranca-digital" defer></script>
 <script src="portal/site.js?v=20261222-simuladores" defer></script>
 </head>
 <body>
@@ -35,15 +35,15 @@
           <input type="search" id="search" name="q" aria-label="Buscar no acervo" placeholder="Busque por assunto, curso ou material..." autocomplete="off">
           <button type="submit">Buscar</button>
         </form>
-        <div class="hero-shortcuts"><span>Explore:</span> <button data-topic="Windows">Windows</button><button data-topic="Word">Word</button><button data-topic="Excel">Excel</button><button data-topic="Cibersegurança">Cibersegurança</button><button data-topic="UC3 · Portugol / VisuAlg">Portugol</button><button data-topic="UC3 · Python / VS Code">Python</button><button data-topic="PDV e categorização">PDV</button><button data-topic="Reposição e estoque">Reposição</button></div>
+        <div class="hero-shortcuts"><span>Explore:</span> <button data-topic="Windows">Windows</button><button data-topic="Word">Word</button><button data-topic="Excel">Excel</button><button data-topic="Cibersegurança">Cibersegurança</button><button data-topic="Segurança Digital">Segurança Digital</button><button data-topic="UC3 · Portugol / VisuAlg">Portugol</button><button data-topic="UC3 · Python / VS Code">Python</button><button data-topic="PDV e categorização">PDV</button><button data-topic="Reposição e estoque">Reposição</button></div>
       </div>
       <aside class="hero-panel" aria-label="Resumo do acervo">
         <div class="hero-panel-top"><span class="panel-icon" aria-hidden="true">▤</span><span>Biblioteca digital<br><strong>SENAC CEP/SAJ</strong></span></div>
         <div class="stats">
-          <div><strong id="stat-resources">11</strong><span>Materiais</span></div>
-          <div><strong id="stat-pdf">7</strong><span>PDFs</span></div>
+          <div><strong id="stat-resources">13</strong><span>Materiais</span></div>
+          <div><strong id="stat-pdf">8</strong><span>PDFs</span></div>
           <div><strong id="stat-videos">1</strong><span>Vídeo</span></div>
-          <div><strong id="stat-simulators">3</strong><span>Simuladores</span></div>
+          <div><strong id="stat-simulators">4</strong><span>Simuladores</span></div>
         </div>
         <div class="feature-collection"><span>COLEÇÃO INAUGURAL</span><strong>Coleção Guia Rápido</strong><p>Projeto Integrador · Operador de Computador</p><a href="#colecoes">Conheça a coleção <span aria-hidden="true">→</span></a></div>
       </aside>
@@ -71,10 +71,10 @@
           <label for="format">Formato</label><select id="format"><option value="">Todos os formatos</option><option value="PDF">PDF</option><option value="Vídeo">Vídeo</option><option value="Simulador">Simulador</option></select>
         </aside>
         <div class="result-area">
-          <div class="result-header"><p id="result-count" aria-live="polite" role="status">11 materiais disponíveis</p><div><label for="sort">Ordenar: </label><select id="sort"><option value="collection">Ordem da coleção</option><option value="alpha">Título A–Z</option><option value="recent">Mais recentes</option></select></div></div>
+          <div class="result-header"><p id="result-count" aria-live="polite" role="status">13 materiais disponíveis</p><div><label for="sort">Ordenar: </label><select id="sort"><option value="collection">Ordem da coleção</option><option value="alpha">Título A–Z</option><option value="recent">Mais recentes</option></select></div></div>
           <div id="results" class="resource-grid"></div>
           <div id="empty" hidden class="empty"><h3>Nenhum material encontrado</h3><p id="empty-text">Tente outro assunto ou ajuste os filtros.</p><button id="clear-empty" type="button" class="button secondary">Ver todos os materiais</button></div>
-          <noscript><div class="noscript"><h3>Materiais disponíveis</h3><ul><li><a href="pdf/windows.pdf">Guia Rápido de Windows</a></li><li><a href="pdf/word.pdf">Guia Rápido de Word</a></li><li><a href="pdf/excel.pdf">Guia Rápido de Excel</a></li><li><a href="pdf/powerpoint.pdf">Guia Rápido de PowerPoint</a></li><li><a href="pdf/ciberseguranca.pdf">Guia Rápido de Cibersegurança</a></li><li><a href="videos/">Atalhos do Windows (vídeo)</a></li><li><a href="materiais/tds/uc3/uc3-caderno-estudos-vol-1-portugol-visualg.pdf">UC3 — Volume 1: Lógica e Portugol</a></li><li><a href="materiais/tds/uc3/uc3-caderno-estudos-vol-2-python-vs-code.pdf">UC3 — Volume 2: Python e VS Code</a></li><li><a href="materiais/supermercados/pdv-categorizacao.html">PDV e Categorização de Produtos</a></li><li><a href="materiais/supermercados/mercado-escola.html">Mercado Escola — Simulador de Supermercado</a></li><li><a href="materiais/supermercados/repositor-inteligente.html">Repositor Inteligente</a></li></ul><p>Ative o JavaScript para usar os filtros.</p></div></noscript>
+          <noscript><div class="noscript"><h3>Materiais disponíveis</h3><ul><li><a href="pdf/windows.pdf">Guia Rápido de Windows</a></li><li><a href="pdf/word.pdf">Guia Rápido de Word</a></li><li><a href="pdf/excel.pdf">Guia Rápido de Excel</a></li><li><a href="pdf/powerpoint.pdf">Guia Rápido de PowerPoint</a></li><li><a href="pdf/ciberseguranca.pdf">Guia Rápido de Cibersegurança</a></li><li><a href="videos/">Atalhos do Windows (vídeo)</a></li><li><a href="materiais/tds/uc3/uc3-caderno-estudos-vol-1-portugol-visualg.pdf">UC3 — Volume 1: Lógica e Portugol</a></li><li><a href="materiais/tds/uc3/uc3-caderno-estudos-vol-2-python-vs-code.pdf">UC3 — Volume 2: Python e VS Code</a></li><li><a href="materiais/supermercados/pdv-categorizacao.html">PDV e Categorização de Produtos</a></li><li><a href="materiais/supermercados/mercado-escola.html">Mercado Escola — Simulador de Supermercado</a></li><li><a href="materiais/supermercados/repositor-inteligente.html">Repositor Inteligente</a></li><li><a href="materiais/seguranca-digital/caderno-de-estudos-2027.pdf">Segurança Digital no Mundo Virtual — Caderno de Estudos</a></li><li><a href="materiais/seguranca-digital/detetive-digital.html">Detetive Digital — Você cairia nesse golpe? (simulador)</a></li></ul><p>Ative o JavaScript para usar os filtros.</p></div></noscript>
         </div>
       </div>
     </div>

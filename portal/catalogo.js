@@ -42,6 +42,16 @@ window.PORTAL_CURSOS = [
     "status": "disponivel",
     "icone": "TS",
     "cor": "verde"
+  },
+  {
+    "id": "seguranca-digital",
+    "segmento": "Tecnologia da Informação",
+    "curso": "Segurança Digital no Mundo Virtual",
+    "colecao": "Oficinas de Tecnologia",
+    "descricao": "Oficina de 8 horas para reconhecer golpes, proteger contas e dados pessoais e tomar decisões seguras no cotidiano digital.",
+    "status": "disponivel",
+    "icone": "SD",
+    "cor": "roxo"
   }
 ];
 
@@ -164,5 +174,36 @@ window.PORTAL_MATERIAIS = [
     "data": "2026-12-22",
     "simbolo": "RI",
     "cor": "roxo"
+  },
+  {
+    "id": "seguranca-digital-caderno-2027",
+    "cursoId": "seguranca-digital",
+    "assunto": "Segurança Digital",
+    "formato": "PDF",
+    "titulo": "Segurança Digital no Mundo Virtual — Caderno de Estudos",
+    "descricao": "25 páginas. Conceitos e práticas da oficina de 8 horas: phishing, golpes com Pix e WhatsApp, senhas, autenticação, privacidade, LGPD e resposta a incidentes, com exercícios e checklist.",
+    "palavras": "segurança digital cibersegurança oficina phishing malware ransomware engenharia social golpes pix whatsapp qr code deepfake senha passkey autenticação LGPD privacidade backup rede social internet proteção",
+    "autor": "Professor Wilton Ramos",
+    "arquivo": "materiais/seguranca-digital/caderno-de-estudos-2027.pdf",
+    "ordem": 12,
+    "data": "2026-12-22",
+    "simbolo": "SD",
+    "cor": "roxo"
+  },
+  {
+    "id": "seguranca-digital-detetive",
+    "cursoId": "seguranca-digital",
+    "assunto": "Segurança Digital",
+    "formato": "Simulador",
+    "titulo": "Detetive Digital — Você cairia nesse golpe?",
+    "descricao": "Investigue 10 situações fictícias, reconheça sinais de segurança e risco, escolha condutas seguras, receba feedback e acompanhe o desempenho em 30 pontos.",
+    "aviso": "Simulação educativa: não use dados pessoais. Nenhum link de golpe, pagamento real ou arquivo executável é disponibilizado.",
+    "palavras": "segurança digital cibersegurança oficina detetive laboratório phishing golpe sms whatsapp pix qr code deepfake malware ransomware senhas autenticação lgpd wi-fi resposta incidente",
+    "autor": "Professor Wilton Ramos",
+    "arquivo": "materiais/seguranca-digital/detetive-digital.html",
+    "ordem": 13,
+    "data": "2026-12-22",
+    "simbolo": "DD",
+    "cor": "azul"
   }
 ];
